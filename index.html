@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>تحويل الأجهزة بين الفروع | Miami Center</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1F2A63; --navy-d:#161f4a; --orange:#F08A24; --orange-d:#d9771a;
+    --bg:#F4F5F8; --card:#fff; --ink:#1c1f26; --muted:#6b7280; --line:#e4e7ee;
+    --green:#0f9d58; --green-bg:#e7f6ee; --red:#c62828; --red-bg:#fdeaea;
+    --amber:#b26a00; --amber-bg:#fff4e0; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+  a{color:inherit}
+  .app{max-width:520px;margin:0 auto;padding-bottom:88px;min-height:100vh}
+  header.top{background:var(--navy);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(20,25,60,.18)}
+  .top-row{display:flex;align-items:center;gap:10px}
+  .logo{width:34px;height:34px;border-radius:9px;background:var(--orange);display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;flex:none}
+  .top h1{font-size:15px;margin:0;font-weight:700;line-height:1.3}
+  .top .sub{font-size:11.5px;opacity:.8;margin-top:1px}
+  .wrap{padding:14px 14px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+  .card h2{font-size:14.5px;margin:0 0 10px;font-weight:700}
+  label{display:block;font-size:12.5px;font-weight:600;color:#414753;margin:0 0 5px}
+  input,select,textarea,button{font-family:inherit;font-size:15px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(31,42,99,.18);border-color:var(--navy)}
+  .field{margin-bottom:12px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px 14px;border-radius:11px;border:1px solid transparent;font-weight:700;cursor:pointer;background:var(--navy);color:#fff}
+  .btn:active{transform:translateY(1px)}
+  .btn.orange{background:var(--orange);color:#fff}
+  .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn.green{background:var(--green)}
+  .btn.red{background:var(--red)}
+  .btn.sm{padding:9px 10px;font-size:13.5px;width:auto;border-radius:9px}
+  .btn[disabled]{opacity:.5;pointer-events:none}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef0f6;color:#3b4256}
+  .pill.pending{background:var(--amber-bg);color:var(--amber)}
+  .pill.ok{background:var(--green-bg);color:var(--green)}
+  .pill.no{background:var(--red-bg);color:var(--red)}
+  .pill.late{background:#fdeaea;color:#a31515}
+  .req{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+  .req.late{border-color:#f3c6c6;background:#fffafa}
+  .req .r1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .req .item{font-weight:700;font-size:14.5px}
+  .req .meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .req .clock{font-size:12px;font-weight:700;color:var(--amber);white-space:nowrap}
+  .req .clock.late{color:#a31515}
+  .kv{font-size:12.5px;color:#3c4351;margin-top:6px}
+  .kv b{font-weight:700;color:#22262e}
+  .actions{display:flex;gap:8px;margin-top:10px}
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:22px 6px}
+  nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+  nav.tabs a{flex:1;text-align:center;padding:10px 4px 9px;font-size:11.5px;font-weight:700;color:#8b90a0;text-decoration:none}
+  nav.tabs a .ic{display:block;font-size:17px;line-height:1.2}
+  nav.tabs a.on{color:var(--navy)}
+  .toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#1f2430;color:#fff;padding:11px 16px;border-radius:11px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat .n{font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{font-size:11.5px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;color:var(--muted);font-weight:700}
+  .who{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .who button{padding:14px 8px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:13px;cursor:pointer;color:var(--navy)}
+  .who button .ic{display:block;font-size:20px;margin-bottom:4px}
+  .backlink{font-size:12px;color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:8px}
+  .bar{height:8px;background:#eceff5;border-radius:999px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:var(--orange)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <div class="logo">MC</div>
+      <div>
+        <h1>تحويل الأجهزة بين الفروع</h1>
+        <div class="sub" id="topSub">Miami Center · نسخة تجريبية</div>
+      </div>
+    </div>
+  </header>
+  <div class="wrap" id="view"></div>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ الإعدادات ============ */
+  var CFG = {
+    branches: ["الدقي","سيتي ستارز","سيتي سنتر الماظة","مول العرب","كونكورد بلازا","سموحة","سيتي سنتر اسكندرية","سان ستيفانو","ميامي","البيطاش"],
+    deadlineMin: 60,
+    reasons: ["محجوز بعربون","رصيد صفر","قرار مدير"],
+    sheetUrl: "" // يُضاف رابط Apps Script هنا لتشغيل الحفظ على جوجل شيت
+  };
+
+  /* ============ التخزين ============ */
+  var KEY = "mc_transfers_v1";
+  function load(){
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e){ return []; }
+  }
+  function save(list){
+    localStorage.setItem(KEY, JSON.stringify(list));
+    if (CFG.sheetUrl) {
+      try {
+        fetch(CFG.sheetUrl, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({rows:list})});
+      } catch(e){}
+    }
+  }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+  /* ============ أدوات ============ */
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function fmtTime(ts){
+    var d = new Date(ts);
+    return d.toLocaleString("ar-EG", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+  }
+  function minutesSince(ts){ return Math.floor((Date.now()-ts)/60000); }
+  function state(r){
+    if (r.status === "approved") return "approved";
+    if (r.status === "rejected") return "rejected";
+    return minutesSince(r.ts) > CFG.deadlineMin ? "late" : "pending";
+  }
+  function remaining(r){
+    var left = CFG.deadlineMin - minutesSince(r.ts);
+    if (left >= 0) return "باقي " + left + " د";
+    return "متأخر " + Math.abs(left) + " د";
+  }
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+  function qs(name){
+    var m = new RegExp("[?&]"+name+"=([^&]*)").exec(location.search);
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+
+  /* ============ التوجيه ============ */
+  var route = "home";
+  var ctx = { branch:"", from:"" };
+
+  function go(r, params){
+    route = r; ctx = params || {};
+    render();
+    window.scrollTo(0,0);
+  }
+
+  /* ============ الشاشات ============ */
+  function viewHome(){
+    var list = load();
+    var pending = list.filter(function(r){ return state(r)==="pending"; }).length;
+    var late = list.filter(function(r){ return state(r)==="late"; }).length;
+    return '' +
+      '<div class="card">' +
+        '<h2>إنت مين؟</h2>' +
+        '<div class="who">' +
+          '<button data-go="request"><span class="ic">📤</span>فرع طالب</button>' +
+          '<button data-go="inbox"><span class="ic">📥</span>فرع مُرسِل</button>' +
+          '<button data-go="admin"><span class="ic">📊</span>لوحة المتابعة</button>' +
+        '</div>' +
+        '<div class="hint">الطلب بياخد ثواني من الموبايل. الصمت مش رفض — الطلب بيتعلّم «متأخر» لو عدّى ' + CFG.deadlineMin + ' دقيقة من غير رد.</div>' +
+      '</div>' +
+      '<div class="stats">' +
+        '<div class="stat"><div class="n">' + pending + '</div><div class="l">طلبات مستنية رد</div></div>' +
+        '<div class="stat"><div class="n">' + late + '</div><div class="l">طلبات متأخرة</div></div>' +
+      '</div>' +
+      '<div class="card"><h2>إزاي بيشتغل</h2>' +
+        '<div class="kv">1. الفرع الطالب يبعت طلب بالصنف ورقم الطلب واسم العميل.</div>' +
+        '<div class="kv">2. الفرع المُرسِل يستلمه فورًا ويختار «موافق» أو «رفض» بسبب.</div>' +
+        '<div class="kv">3. لو مفيش رد خلال ' + CFG.deadlineMin + ' دقيقة، الطلب يظهر «متأخر» في لوحة المتابعة.</div>' +
+      '</div>';
+  }
+
+  function viewRequest(){
+    var opts = CFG.branches.map(function(b){ return '<option value="'+esc(b)+'">'+esc(b)+'</option>'; }).join("");
+    return '' +
+      '<a class="backlink" data-go="home">‹ رجوع</a>' +
+      '<div class="card">' +
+        '<h2>طلب تحويل جديد</h2>' +
+        '<div class="field"><label>الفرع الطالب</label><select id="f_from">'+opts+'</select></div>' +
+        '<div class="field"><label>الفرع المُرسِل</label><select id="f_to">'+opts+'</select></div>' +
+        '<div class="field"><label>الصنف — الموديل</label><input id="f_model" placeholder="مثال: iPhone 17 Pro Max" autocomplete="off"></div>' +
+        '<div class="row2">' +
+          '<div class="field"><label>اللون</label><input id="f_color" placeholder="تيتانيوم" autocomplete="off"></div>' +
+          '<div class="field"><label>السعة</label><input id="f_cap" placeholder="256GB" autocomplete="off"></div>' +
+        '</div>' +
+        '<div class="field"><label>رقم الطلب</label><input id="f_order" inputmode="numeric" placeholder="12345"></div>' +
+        '<div class="field"><label>اسم العميل</label><input id="f_cust" placeholder="اسم العميل" autocomplete="off"></div>' +
+        '<div class="field"><label>تليفون العميل</label><input id="f_phone" inputmode="tel" placeholder="01xxxxxxxxx"></div>' +
+        '<button class="btn orange" id="btnSend">ابعت الطلب</button>' +
+        '<div class="hint">الطلب بيتسجل بوقته، والمهلة ' + CFG.deadlineMin + ' دقيقة من لحظة الإرسال.</div>' +
+      '</div>';
+  }
+
+  function viewInbox(branch){
+    var opts = CFG.branches.map(function(b){ return '<option value="'+esc(b)+'"'+(b===branch?' selected':'')+'>'+esc(b)+'</option>'; }).join("");
+    var list = load().filter(function(r){ return r.to === branch; }).sort(function(a,b){ return b.ts-a.ts; });
+    var body = list.length ? list.map(function(r){
+      var st = state(r);
+      var cls = st==="late" ? " late" : "";
+      var pill = st==="pending" ? '<span class="pill pending">مستني رد</span>'
+               : st==="late" ? '<span class="pill late">متأخر</span>'
+               : st==="approved" ? '<span class="pill ok">تمت الموافقة</span>'
+               : '<span class="pill no">مرفوض</span>';
+      var clock = (st==="pending"||st==="late") ? '<div class="clock'+(st==="late"?" late":"")+'">'+remaining(r)+'</div>' : '';
+      var actions = "";
+      if (st==="pending" || st==="late") {
+        actions = '<div class="actions">' +
+          '<button class="btn sm green" data-approve="'+r.id+'">موافق</button>' +
+          '<button class="btn sm red" data-reject="'+r.id+'">رفض</button>' +
+        '</div>' +
+        '<div id="rj-'+r.id+'" style="display:none;margin-top:10px">' +
+          '<div class="field"><label>سبب الرفض</label><select id="rs-'+r.id+'">' + CFG.reasons.map(function(x){ return '<option>'+esc(x)+'</option>'; }).join("") + '</select></div>' +
+          '<div class="field"><label>المرجع (اسم العميل والحجز)</label><input id="rr-'+r.id+'" placeholder="مثال: عميل أحمد — حجز 8812"></div>' +
+          '<button class="btn sm red" data-confirmreject="'+r.id+'">تأكيد الرفض</button>' +
+        '</div>';
+      } else if (st==="rejected") {
+        actions = '<div class="kv">سبب الرفض: <b>'+esc(r.reason||"—")+'</b>' + (r.refNote?' · المرجع: <b>'+esc(r.refNote)+'</b>':'') + '</div>';
+      } else {
+        actions = '<div class="kv">تمت الموافقة ' + (r.decidedAt?("· "+fmtTime(r.decidedAt)):"") + '</div>';
+      }
+      return '<div class="req'+cls+'">' +
+        '<div class="r1"><div><div class="item">'+esc(r.model)+(r.cap?(" · "+esc(r.cap)):"")+(r.color?(" · "+esc(r.color)):"")+'</div>' +
+        '<div class="meta">من فرع '+esc(r.from)+' · '+fmtTime(r.ts)+'</div></div>' +
+        '<div style="text-align:left">'+pill+clock+'</div></div>' +
+        '<div class="kv">رقم الطلب: <b>'+esc(r.order)+'</b> · العميل: <b>'+esc(r.cust)+'</b>' + (r.phone?' · '+esc(r.phone):'') + '</div>' +
+        actions +
+      '</div>';
+    }).join("") : '<div class="empty">مفيش طلبات جاية للفرع ده لحد الآن.</div>';
+
+    return '' +
+      '<a class="backlink" data-go="home">‹ رجوع</a>' +
+      '<div class="card">' +
+        '<h2>صندوق الفرع المُرسِل</h2>' +
+        '<div class="field" style="margin-bottom:0"><label>الفرع</label><select id="f_branch">'+opts+'</select></div>' +
+      '</div>' +
+      body;
+  }
+
+  function viewAdmin(){
+    var list = load().slice().sort(function(a,b){ return b.ts-a.ts; });
+    var total = list.length;
+    var approved = list.filter(function(r){ return r.status==="approved"; }).length;
+    var rejected = list.filter(function(r){ return r.status==="rejected"; }).length;
+    var late = list.filter(function(r){ return state(r)==="late"; }).length;
+
+    var byTo = {}, byFrom = {};
+    list.forEach(function(r){
+      if (r.status==="rejected") byTo[r.to] = (byTo[r.to]||0)+1;
+      byFrom[r.from] = (byFrom[r.from]||0)+1;
+    });
+    function top(obj){
+      var k = null, v = -1;
+      for (var key in obj) if (obj[key] > v) { v = obj[key]; k = key; }
+      return k ? {name:k, n:v} : {name:"—", n:0};
+    }
+    var tRej = top(byTo), tReq = top(byFrom);
+
+    var rows = list.length ? list.map(function(r){
+      var st = state(r);
+      var label = st==="approved"?"موافق":st==="rejected"?"مرفوض":st==="late"?"متأخر":"مستني";
+      var cls = st==="approved"?"ok":st==="rejected"?"no":st==="late"?"late":"pending";
+      return '<tr><td>'+fmtTime(r.ts)+'</td><td>'+esc(r.from)+' ← '+esc(r.to)+'</td><td>'+esc(r.model)+'</td><td>'+esc(r.order)+'</td><td><span class="pill '+cls+'">'+label+'</span></td></tr>';
+    }).join("") : '<tr><td colspan="5" class="empty">مفيش طلبات مسجلة.</td></tr>';
+
+    return '' +
+      '<a class="backlink" data-go="home">‹ رجوع</a>' +
+      '<div class="stats">' +
+        '<div class="stat"><div class="n">'+total+'</div><div class="l">إجمالي الطلبات</div></div>' +
+        '<div class="stat"><div class="n">'+approved+'</div><div class="l">اتوافق عليها</div></div>' +
+        '<div class="stat"><div class="n">'+rejected+'</div><div class="l">مرفوضة</div></div>' +
+        '<div class="stat"><div class="n">'+late+'</div><div class="l">متأخرة</div></div>' +
+      '</div>' +
+      '<div class="card"><h2>أكتر فرع بيرفض</h2><div class="kv"><b>'+esc(tRej.name)+'</b> — '+tRej.n+' رفض</div></div>' +
+      '<div class="card"><h2>أكتر فرع بيطلب</h2><div class="kv"><b>'+esc(tReq.name)+'</b> — '+tReq.n+' طلب</div></div>' +
+      '<div class="card"><h2>كل الطلبات</h2>' +
+        '<table><thead><tr><th>الوقت</th><th>من ← إلى</th><th>الصنف</th><th>الطلب</th><th>الحالة</th></tr></thead><tbody>'+rows+'</tbody></table>' +
+        '<button class="btn ghost" id="btnDemo" style="margin-top:12px">تحميل بيانات تجريبية</button>' +
+      '</div>';
+  }
+
+  /* ============ الرسم ============ */
+  function render(){
+    var v = document.getElementById("view");
+    var tabs = document.getElementById("tabs");
+    var sub = document.getElementById("topSub");
+
+    if (route === "request") {
+      v.innerHTML = viewRequest();
+      sub.textContent = "طلب تحويل جديد";
+    } else if (route === "inbox") {
+      v.innerHTML = viewInbox(ctx.branch || CFG.branches[0]);
+      sub.textContent = "الطلبات الجاية";
+    } else if (route === "admin") {
+      v.innerHTML = viewAdmin();
+      sub.textContent = "لوحة المتابعة";
+    } else {
+      v.innerHTML = viewHome();
+      sub.textContent = "Miami Center · نسخة تجريبية";
+    }
+
+    tabs.innerHTML = '' +
+      '<a href="#" data-go="home" class="'+(route==="home"?"on":"")+'"><span class="ic">🏠</span>الرئيسية</a>' +
+      '<a href="#" data-go="request" class="'+(route==="request"?"on":"")+'"><span class="ic">📤</span>طلب</a>' +
+      '<a href="#" data-go="inbox" class="'+(route==="inbox"?"on":"")+'"><span class="ic">📥</span>الوارد</a>' +
+      '<a href="#" data-go="admin" class="'+(route==="admin"?"on":"")+'"><span class="ic">📊</span>المتابعة</a>';
+  }
+
+  /* ============ الأحداث ============ */
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-go],[data-approve],[data-reject],[data-confirmreject],#btnSend,#btnDemo");
+    if (!t) return;
+
+    if (t.hasAttribute("data-go")) {
+      e.preventDefault();
+      var r = t.getAttribute("data-go");
+      if (r === "inbox") go("inbox", {branch: document.getElementById("f_branch") ? document.getElementById("f_branch").value : CFG.branches[0]});
+      else go(r);
+      return;
+    }
+
+    if (t.id === "btnSend") {
+      var from = document.getElementById("f_from").value;
+      var to = document.getElementById("f_to").value;
+      var model = document.getElementById("f_model").value.trim();
+      var order = document.getElementById("f_order").value.trim();
+      var cust = document.getElementById("f_cust").value.trim();
+      var phone = document.getElementById("f_phone").value.trim();
+      if (from === to) { toast("الفرع الطالب والمُرسِل لازم يختلفوا"); return; }
+      if (!model || !order || !cust) { toast("اكمل الموديل ورقم الطلب واسم العميل"); return; }
+      var list = load();
+      list.push({id:uid(), ts:Date.now(), from:from, to:to, model:model, color:document.getElementById("f_color").value.trim(),
+                 cap:document.getElementById("f_cap").value.trim(), order:order, cust:cust, phone:phone,
+                 status:"pending", reason:"", refNote:"", decidedAt:0});
+      save(list);
+      toast("تم إرسال الطلب لفرع " + to);
+      go("inbox", {branch:to});
+      return;
+    }
+
+    if (t.hasAttribute("data-approve")) {
+      var id1 = t.getAttribute("data-approve");
+      var l1 = load();
+      l1.forEach(function(r){ if (r.id===id1) { r.status="approved"; r.decidedAt=Date.now(); } });
+      save(l1); toast("تمت الموافقة"); render(); return;
+    }
+
+    if (t.hasAttribute("data-reject")) {
+      var box = document.getElementById("rj-" + t.getAttribute("data-reject"));
+      if (box) box.style.display = box.style.display === "none" ? "block" : "none";
+      return;
+    }
+
+    if (t.hasAttribute("data-confirmreject")) {
+      var id2 = t.getAttribute("data-confirmreject");
+      var reason = document.getElementById("rs-"+id2).value;
+      var ref = document.getElementById("rr-"+id2).value.trim();
+      if (!ref) { toast("الرفض لازم مرجع: اسم العميل والحجز"); return; }
+      var l2 = load();
+      l2.forEach(function(r){ if (r.id===id2) { r.status="rejected"; r.reason=reason; r.refNote=ref; r.decidedAt=Date.now(); } });
+      save(l2); toast("تم تسجيل الرفض بالمرجع"); render(); return;
+    }
+
+    if (t.id === "btnDemo") {
+      var demo = load();
+      var now = Date.now();
+      var s = [
+        ["الدقي","سيتي ستارز","iPhone 17 Pro Max","تيتانيوم","256GB","4821","عميل أ","01000000001",-14,"pending","",""],
+        ["مول العرب","سموحة","Samsung S26 Ultra","أسود","512GB","4822","عميل ب","01000000002",-95,"pending","",""],
+        ["سيتي ستارز","مول العرب","iPhone 17","أزرق","128GB","4823","عميل ج","01000000003",-140,"rejected","محجوز بعربون","عميل ج — حجز 9912"],
+        ["سان ستيفانو","سيتي سنتر اسكندرية","AirPods Pro 3","أبيض","—","4824","عميل د","01000000004",-200,"approved","",""],
+        ["كونكورد بلازا","الدقي","iPad Air 13","رمادي","256GB","4825","عميل هـ","01000000005",-30,"pending","",""],
+        ["سموحة","مول العرب","Apple Watch 11","أسود","46mm","4826","عميل و","01000000006",-260,"rejected","قرار مدير","عميل و — حجز 7714"]
+      ];
+      s.forEach(function(x){
+        demo.push({id:uid(), ts:now + x[8]*60000, from:x[0], to:x[1], model:x[2], color:x[3], cap:x[4], order:x[5], cust:x[6], phone:x[7],
+                   status:x[9], reason:x[10], refNote:x[11], decidedAt:x[9]==="pending"?0:now});
+      });
+      save(demo); toast("اتحمّلت بيانات تجريبية"); render(); return;
+    }
+  });
+
+  document.addEventListener("change", function(e){
+    if (e.target.id === "f_branch") { go("inbox", {branch: e.target.value}); }
+  });
+
+  /* شاشة الوارد لما اللينك يبقى ?b=الدقي */
+  var pre = qs("b");
+  if (pre) { route = "inbox"; ctx = {branch: pre}; }
+  render();
+
+  /* تحديث العدادات كل 30 ثانية */
+  setInterval(function(){ if (route === "inbox" || route === "home" || route === "admin") render(); }, 30000);
+})();
+</script>
+</body>
+</html>
